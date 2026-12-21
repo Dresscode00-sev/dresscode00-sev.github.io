@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.dresscode.app",
+      "sha256_cert_fingerprints": ["E7:D1:79:59:4D:84:52:1E:E0:62:53:2C:7F:D9:1E:07:F8:B3:18:2E:C0:73:54:4A:0B:41:3A:74:1F:60:BC:D3"]
+    }
+  }
+]
