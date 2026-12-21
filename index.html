@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dress Code — كل اللينكات</title>
+<meta name="description" content="Dress Code: البرنامج، موقع الفساتين، وتنزيل التطبيق للموبايل والكمبيوتر">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;700&family=Playfair+Display:ital,wght@1,600&display=swap">
+<style>
+  :root{
+    --char:#111;--ink:#EDE6DA;--mute:#A69D91;--line:rgba(210,174,103,.22);
+    --gold:#D2AE67;--goldG:linear-gradient(135deg,#F6E3A9 0%,#D2AE67 45%,#9C7A3C 100%);
+    --back:cubic-bezier(.34,1.56,.64,1);--out:cubic-bezier(.16,1,.3,1);
+  }
+  *{box-sizing:border-box}
+  html{background:var(--char)}
+  body{margin:0;min-height:100dvh;color:var(--ink);font:16px/1.7 Tajawal,system-ui,sans-serif;
+    background:radial-gradient(90% 60% at 80% -10%,#2A2520 0%,transparent 60%),radial-gradient(70% 50% at 0% 110%,#231f1a 0%,transparent 60%),var(--char);
+    overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  /* ذرات دهب طايرة في الخلفية */
+  .dust{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .dust i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#F3D98F;opacity:0;filter:blur(.3px);box-shadow:0 0 8px #E8C979;animation:rise linear infinite}
+  @keyframes rise{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:.8}100%{transform:translateY(-105vh) translateX(var(--dx));opacity:0}}
+
+  .wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:clamp(28px,6vw,64px) 18px 48px}
+  header{text-align:center;margin-bottom:34px}
+  .logo{width:112px;height:112px;border-radius:26px;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 0 1px var(--line);animation:float 5s ease-in-out infinite,pop .9s var(--back) both}
+  @keyframes float{50%{transform:translateY(-8px) rotate(-1.5deg)}}
+  @keyframes pop{from{transform:scale(.6);opacity:0}}
+  h1{margin:18px 0 4px;font:italic 600 clamp(34px,7vw,48px)/1.1 "Playfair Display",serif;background:var(--goldG);-webkit-background-clip:text;background-clip:text;color:transparent;
+    background-size:200% 100%;animation:shine 6s linear infinite}
+  @keyframes shine{to{background-position:-200% 0}}
+  .sub{margin:0;color:var(--mute);font-size:15px}
+
+  h2{font:700 15px El Messiri,serif;color:var(--gold);letter-spacing:.3px;margin:30px 4px 12px;display:flex;align-items:center;gap:10px}
+  h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+  [dir=rtl] h2::after{background:linear-gradient(270deg,var(--line),transparent)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+  .card{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;padding:18px 18px;border-radius:20px;text-decoration:none;color:inherit;
+    background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid var(--line);
+    box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .45s var(--back),border-color .3s,box-shadow .3s;
+    opacity:0;transform:translateY(18px);animation:in .8s var(--out) forwards;animation-delay:calc(var(--i)*90ms + 200ms)}
+  @keyframes in{to{opacity:1;transform:none}}
+  .card::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,236,190,.14) 50%,transparent 65%);transform:translateX(130%);transition:transform .9s var(--out)}
+  .card:hover,.card:focus-visible{transform:translateY(-4px);border-color:rgba(210,174,103,.65);box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 1px rgba(210,174,103,.25);outline:none}
+  .card:hover::before,.card:focus-visible::before{transform:translateX(-130%)}
+  .card.is-me{border-color:rgba(210,174,103,.8);background:linear-gradient(160deg,rgba(210,174,103,.16),rgba(210,174,103,.03))}
+  .card.is-me .tag{display:inline-block}
+  .ic{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:var(--goldG);color:#1d1608;box-shadow:0 8px 20px rgba(210,174,103,.25);transition:transform .6s var(--back)}
+  .card:hover .ic{transform:rotate(-8deg) scale(1.08)}
+  .ic svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .tx{min-width:0;flex:1}
+  .tx b{display:block;font:700 17px El Messiri,serif;color:#fff}
+  .tx span{display:block;color:var(--mute);font-size:13.5px;line-height:1.55}
+  .tag{display:none;margin-inline-start:6px;padding:0 9px;border-radius:99px;font:700 11px Tajawal;color:#1d1608;background:var(--goldG);vertical-align:2px}
+  .go{flex:none;color:var(--gold);font-size:20px;transition:transform .35s var(--back)}
+  .card:hover .go{transform:translateX(-5px)}
+  .card[download] .go,.card.dl .go{font-size:18px}
+
+  .how{margin-top:14px;padding:20px;border-radius:20px;border:1px dashed var(--line);background:rgba(255,255,255,.02);opacity:0;animation:in .8s var(--out) forwards;animation-delay:900ms;transform:translateY(18px)}
+  .how h3{margin:0 0 12px;font:700 16px El Messiri,serif;color:#fff;display:flex;align-items:center;gap:10px}
+  .how h3 svg{width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+  ol li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;color:#DCD3C5;font-size:14.5px}
+  ol li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 13px Tajawal;color:#1d1608;background:var(--goldG)}
+  kbd{font:inherit;padding:0 7px;border-radius:7px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#fff;white-space:nowrap}
+  .note{margin:12px 0 0;color:var(--mute);font-size:13px}
+
+  footer{margin-top:40px;text-align:center;color:#6f685f;font-size:12.5px}
+  @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.card,.how{opacity:1;transform:none}.dust{display:none}}
+</style>
+</head>
+<body>
+<div class="dust" id="dust" aria-hidden="true"></div>
+
+<main class="wrap">
+  <header>
+    <img class="logo" src="icon-512.png" alt="Dress Code" width="112" height="112">
+    <h1>Dress Code</h1>
+    <p class="sub">كل لينكات الأتيليه في مكان واحد</p>
+  </header>
+
+  <h2>افتح على طول</h2>
+  <div class="grid">
+    <a class="card" style="--i:0" href="https://dresscode00-sev.github.io/dresscode-app/">
+      <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+      <span class="tx"><b>البرنامج</b><span>الحجوزات والفساتين والعملاء والفلوس، من أي جهاز</span></span>
+      <span class="go" aria-hidden="true">←</span>
+    </a>
+    <a class="card" style="--i:1" href="https://dresscode00-sev.github.io/dresscode/">
+      <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+      <span class="tx"><b>موقع الفساتين</b><span>اللي العرايس بيشوفوا فيه الفساتين ويحجزوا</span></span>
+      <span class="go" aria-hidden="true">←</span>
+    </a>
+  </div>
+
+  <h2>نزّل البرنامج على جهازك</h2>
+  <div class="grid">
+    <a class="card dl" id="c-android" style="--i:2" href="https://github.com/Dresscode00-sev/dresscode-app/releases/latest/download/DressCode.apk">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M7 10h10v8a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z"/><path d="M7 10a5 5 0 0 1 10 0M9 6 7.5 4M15 6l1.5-2M4.5 11v5M19.5 11v5M10 19v2M14 19v2"/><circle cx="10" cy="8" r=".6" fill="currentColor"/><circle cx="14" cy="8" r=".6" fill="currentColor"/></svg></span>
+      <span class="tx"><b>أندرويد <i class="tag">ده جهازك</i></b><span>ملف APK · بيتحدّث لوحده</span></span>
+      <span class="go" aria-hidden="true">⬇</span>
+    </a>
+    <a class="card dl" id="c-windows" style="--i:3" href="https://github.com/Dresscode00-sev/dresscode-app/releases/latest/download/DressCode-Setup.exe">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.5v7H3zM12.5 4.2 21 3v8.5h-8.5zM3 12.5h7.5v7L3 18.5zM12.5 12.5H21V21l-8.5-1.2z"/></svg></span>
+      <span class="tx"><b>ويندوز <i class="tag">ده جهازك</i></b><span>Setup للكمبيوتر · بيتحدّث لوحده</span></span>
+      <span class="go" aria-hidden="true">⬇</span>
+    </a>
+    <a class="card" id="c-ios" style="--i:4" href="#iphone">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M16.5 3.5c0 1.6-1.3 3-2.8 3.1-.2-1.6 1.2-3.1 2.8-3.1zM19 16.6c-.8 1.9-2 4-3.6 4-1.4 0-1.8-.9-3.4-.9s-2.1.9-3.4.9c-1.6 0-2.9-2.3-3.7-4.1C3.4 13 4.2 9 7.5 8.8c1.3 0 2.2.9 3.2.9s2-.9 3.6-.9c1.2 0 2.6.6 3.4 1.8-3 1.7-2.5 5.6 1.3 6z"/></svg></span>
+      <span class="tx"><b>آيفون <i class="tag">ده جهازك</i></b><span>من Safari على الشاشة الرئيسية</span></span>
+      <span class="go" aria-hidden="true">↓</span>
+    </a>
+  </div>
+
+  <section class="how" id="iphone">
+    <h3><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></svg>طريقة التسطيب على الآيفون</h3>
+    <ol>
+      <li><span>افتح <a href="https://dresscode00-sev.github.io/dresscode-app/" style="color:var(--gold)">لينك البرنامج</a> من <kbd>Safari</kbd> (مش Chrome).</span></li>
+      <li><span>دوس على زرار المشاركة <kbd>⬆︎</kbd> تحت في النص.</span></li>
+      <li><span>انزل واختار <kbd>إضافة إلى الشاشة الرئيسية</kbd>، وبعدها <kbd>إضافة</kbd>.</span></li>
+      <li><span>هتلاقي أيقونة Dress Code جنب باقي التطبيقات، وبتفتح من غير شريط Safari.</span></li>
+    </ol>
+  </section>
+
+  <section class="how" style="animation-delay:1s">
+    <h3><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>لو ظهر تحذير وانت بتسطّب</h3>
+    <ol>
+      <li><span><b>أندرويد:</b> لو قال "التسطيب من مصادر غير معروفة"، دوس <kbd>الإعدادات</kbd> واسمح للمتصفح، وارجع دوس <kbd>تثبيت</kbd>.</span></li>
+      <li><span><b>ويندوز:</b> لو ظهرت شاشة زرقا "Windows protected your PC"، دوس <kbd>More info</kbd> وبعدها <kbd>Run anyway</kbd>.</span></li>
+    </ol>
+    <p class="note">التحذير ده بيظهر لأي برنامج مش من المتجر، والتطبيقات دي بتاعتنا وآمنة.</p>
+  </section>
+
+  <footer>Dress Code Atelier</footer>
+</main>
+
+<script>
+  // بيعلّم على الجهاز اللي فاتح الصفحة
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const me = ios ? 'c-ios' : /Android/.test(ua) ? 'c-android' : /Windows/.test(ua) ? 'c-windows' : '';
+  if (me) document.getElementById(me).classList.add('is-me');
+
+  // ذرات الدهب
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const box = document.getElementById('dust');
+    for (let i = 0; i < 22; i++) {
+      const d = document.createElement('i');
+      const s = 2 + Math.random() * 3;
+      d.style.cssText = `left:${Math.random() * 100}%;width:${s}px;height:${s}px;--dx:${(Math.random() - .5) * 120}px;animation-duration:${9 + Math.random() * 12}s;animation-delay:${-Math.random() * 20}s`;
+      box.appendChild(d);
+    }
+  }
+</script>
+</body>
+</html>
